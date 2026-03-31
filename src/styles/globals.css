@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Omnia Design System — Semantic Tokens ─────────────────────────────── */
+
+:root {
+  /* General */
+  --background:           252 252 252;   /* #fcfcfc */
+  --foreground:           32  32  32;    /* #202020 */
+  --primary:              32  32  32;    /* #202020 */
+  --primary-foreground:   252 252 252;   /* #fcfcfc */
+  --secondary:            240 240 240;   /* #f0f0f0 */
+  --secondary-foreground: 32  32  32;    /* #202020 */
+  --muted:                240 240 240;   /* #f0f0f0 */
+  --muted-foreground:     131 131 131;   /* #838383 */
+  --accent:               240 240 240;   /* #f0f0f0 */
+  --accent-foreground:    32  32  32;    /* #202020 */
+  --border:               232 232 232;   /* #e8e8e8 */
+  --input:                232 232 232;   /* #e8e8e8 */
+  --ring:                 224 224 224;   /* #e0e0e0 */
+  --radius:               0.5rem;
+
+  /* Card */
+  --card:                 252 252 252;   /* #fcfcfc */
+  --card-foreground:      32  32  32;    /* #202020 */
+
+  /* Popover */
+  --popover:              32  32  32;    /* #202020 */
+  --popover-foreground:   252 252 252;   /* #fcfcfc */
+
+  /* Destructive */
+  --destructive:          255 77  77;    /* #ff4d4d */
+  --destructive-foreground: 255 255 255; /* #ffffff */
+
+  /* Brand */
+  --brand:                255 77  77;    /* #ff4d4d */
+  --brand-foreground:     252 252 252;   /* #fcfcfc */
+  --brand-subtle:         255 235 233;   /* #ffebe9 */
+  --brand-subtle-foreground: 213 27 42; /* #d51b2a */
+
+  /* Info */
+  --info:                 0   144 255;   /* #0090ff */
+  --info-foreground:      252 252 252;   /* #fcfcfc */
+  --info-subtle:          230 244 254;   /* #e6f4fe */
+  --info-subtle-foreground: 13 116 206;  /* #0d74ce */
+
+  /* Success */
+  --success:              41  163 131;   /* #29a383 */
+  --success-foreground:   252 252 252;   /* #fcfcfc */
+  --success-subtle:       230 247 237;   /* #e6f7ed */
+  --success-subtle-foreground: 38 153 123; /* #26997b */
+
+  /* Warning */
+  --warning:              243 132 0;     /* #f38400 */
+  --warning-foreground:   32  32  32;    /* #202020 */
+  --warning-subtle:       255 234 208;   /* #ffead0 */
+  --warning-subtle-foreground: 191 94 0; /* #bf5e00 */
+
+  /* Sidebar */
+  --sidebar:              252 252 252;
+  --sidebar-foreground:   32  32  32;
+  --sidebar-primary:      32  32  32;
+  --sidebar-primary-foreground: 252 252 252;
+  --sidebar-accent:       240 240 240;
+  --sidebar-accent-foreground: 32 32 32;
+  --sidebar-border:       232 232 232;
+  --sidebar-ring:         224 224 224;
+}
+
+.dark {
+  /* General */
+  --background:           17  17  19;    /* #111113 */
+  --foreground:           255 255 255;   /* #ffffff */
+  --primary:              255 255 255;   /* #ffffff */
+  --primary-foreground:   17  17  19;    /* #111113 */
+  --secondary:            33  34  37;    /* #212225 */
+  --secondary-foreground: 255 255 255;   /* #ffffff */
+  --muted:                33  34  37;    /* #212225 */
+  --muted-foreground:     127 136 146;   /* #7f8892 */
+  --accent:               33  34  37;    /* #212225 */
+  --accent-foreground:    255 255 255;   /* #ffffff */
+  --border:               39  42  45;    /* #272a2d */
+  --input:                39  42  45;    /* #272a2d */
+  --ring:                 46  49  53;    /* #2e3135 */
+
+  /* Card */
+  --card:                 24  25  27;    /* #18191b */
+  --card-foreground:      255 255 255;   /* #ffffff */
+
+  /* Popover */
+  --popover:              24  25  27;    /* #18191b */
+  --popover-foreground:   255 255 255;   /* #ffffff */
+
+  /* Destructive */
+  --destructive:          255 77  77;    /* #ff4d4d */
+  --destructive-foreground: 255 255 255;
+
+  /* Brand */
+  --brand:                255 77  77;    /* #ff4d4d */
+  --brand-foreground:     17  17  19;    /* #111113 */
+  --brand-subtle:         62  13  13;    /* #3e0d0d */
+  --brand-subtle-foreground: 255 143 135; /* #ff8f87 */
+
+  /* Info */
+  --info:                 59  158 255;   /* #3b9eff */
+  --info-foreground:      17  17  19;    /* #111113 */
+  --info-subtle:          13  40  71;    /* #0d2847 */
+  --info-subtle-foreground: 112 184 255; /* #70b8ff */
+
+  /* Success */
+  --success:              41  163 131;   /* #29a383 */
+  --success-foreground:   17  17  19;    /* #111113 */
+  --success-subtle:       15  46  34;    /* #0f2e22 */
+  --success-subtle-foreground: 39 176 139; /* #27b08b */
+
+  /* Warning */
+  --warning:              255 197 61;    /* #ffc53d */
+  --warning-foreground:   32  32  32;    /* #202020 */
+  --warning-subtle:       48  32  8;     /* #302008 */
+  --warning-subtle-foreground: 255 202 22; /* #ffca16 */
+
+  /* Sidebar */
+  --sidebar:              24  25  27;
+  --sidebar-foreground:   255 255 255;
+  --sidebar-primary:      255 255 255;
+  --sidebar-primary-foreground: 17 17 19;
+  --sidebar-accent:       33  34  37;
+  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-border:       39  42  45;
+  --sidebar-ring:         46  49  53;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background:           rgb(var(--background));
+  --color-foreground:           rgb(var(--foreground));
+  --color-primary:              rgb(var(--primary));
+  --color-primary-foreground:   rgb(var(--primary-foreground));
+  --color-secondary:            rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-muted:                rgb(var(--muted));
+  --color-muted-foreground:     rgb(var(--muted-foreground));
+  --color-accent:               rgb(var(--accent));
+  --color-accent-foreground:    rgb(var(--accent-foreground));
+  --color-border:               rgb(var(--border));
+  --color-input:                rgb(var(--input));
+  --color-ring:                 rgb(var(--ring));
+  --color-card:                 rgb(var(--card));
+  --color-card-foreground:      rgb(var(--card-foreground));
+  --color-popover:              rgb(var(--popover));
+  --color-popover-foreground:   rgb(var(--popover-foreground));
+  --color-destructive:          rgb(var(--destructive));
+  --color-destructive-foreground: rgb(var(--destructive-foreground));
+
+  --color-brand:                rgb(var(--brand));
+  --color-brand-foreground:     rgb(var(--brand-foreground));
+  --color-brand-subtle:         rgb(var(--brand-subtle));
+  --color-brand-subtle-foreground: rgb(var(--brand-subtle-foreground));
+
+  --color-info:                 rgb(var(--info));
+  --color-info-foreground:      rgb(var(--info-foreground));
+  --color-info-subtle:          rgb(var(--info-subtle));
+  --color-info-subtle-foreground: rgb(var(--info-subtle-foreground));
+
+  --color-success:              rgb(var(--success));
+  --color-success-foreground:   rgb(var(--success-foreground));
+  --color-success-subtle:       rgb(var(--success-subtle));
+  --color-success-subtle-foreground: rgb(var(--success-subtle-foreground));
+
+  --color-warning:              rgb(var(--warning));
+  --color-warning-foreground:   rgb(var(--warning-foreground));
+  --color-warning-subtle:       rgb(var(--warning-subtle));
+  --color-warning-subtle-foreground: rgb(var(--warning-subtle-foreground));
+
+  --color-sidebar:              rgb(var(--sidebar));
+  --color-sidebar-foreground:   rgb(var(--sidebar-foreground));
+  --color-sidebar-primary:      rgb(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: rgb(var(--sidebar-primary-foreground));
+  --color-sidebar-accent:       rgb(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: rgb(var(--sidebar-accent-foreground));
+  --color-sidebar-border:       rgb(var(--sidebar-border));
+  --color-sidebar-ring:         rgb(var(--sidebar-ring));
+
+  --radius-sm:  calc(var(--radius) - 4px);
+  --radius-md:  calc(var(--radius) - 2px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) + 4px);
+
+  /* Typography scale — Omnia */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-2xs:  0.625rem;   /* 10px */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+  --text-6xl:  3.75rem;    /* 60px */
+}
+
+* {
+  border-color: rgb(var(--border));
+  outline-color: rgb(var(--ring));
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
